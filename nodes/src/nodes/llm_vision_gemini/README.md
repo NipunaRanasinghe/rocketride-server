@@ -27,6 +27,29 @@ default is **Gemini Helium** (`models/gemini-helium`).
 
 The model settings (the selector, a custom model id and its token limits), the system prompt and the prompt are per-call parameters: a pipeline can expose them in its `parameters` map, and each call then sends its own values to the same running node, which keeps one connection and sends each request on the call's model. The call's output limit is sent to the provider as the request's output cap. A caller may choose the model and its limits; an LLM may not, through a tool call.
 
+### Change the model
+
+To switch models, set `model` in the node's `config` to a model id from the Models table below. The model's token limits come with it, so nothing else changes:
+
+```json
+{ "id": "llm_1", "provider": "llm_vision_gemini", "config": { "model": "models/gemini-2.5-pro" } }
+```
+
+For a model that is not listed, set `model` to `custom` and give the model id and its context limit under `custom`:
+
+```json
+{
+  "id": "llm_1",
+  "provider": "llm_vision_gemini",
+  "config": {
+    "model": "custom",
+    "custom": { "customModel": "<model id>", "modelTotalTokens": 1048576 }
+  }
+}
+```
+
+Write `customModel` exactly as the provider names the model, and set `modelTotalTokens` to that model's real context limit. `custom.modelOutputTokens` is optional; it cannot exceed `modelTotalTokens`.
+
 ### Models
 
 | Model | Model id | Context tokens | Output tokens |

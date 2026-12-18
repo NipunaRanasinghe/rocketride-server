@@ -105,6 +105,8 @@ function formatDescription(field) {
 	let desc = field.description || '';
 	if (Array.isArray(desc)) desc = desc.join('');
 	desc = String(desc).replace(/\|/g, '\\|').replace(/\r?\n/g, '<br/>').trim();
+	// A localhost address in a description is an example, not a link the reader can open: show it as code.
+	desc = desc.replace(/(?<![`\w/])https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(?:[^\s<`|)]*[^\s<`|).,;:])?/g, (url) => `\`${url}\``);
 	let title = field.title || '';
 	if (title) {
 		title = String(title).replace(/\|/g, '\\|').trim();
