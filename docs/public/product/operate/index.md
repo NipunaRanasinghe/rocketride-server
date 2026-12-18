@@ -25,6 +25,7 @@ for you — self-hosting without the setup, ideal for the inner loop.
 
 ## Related
 
+- [Do I need to run an engine?](/concepts/runtime-engine#do-i-need-to-run-an-engine): what runs in your app and what runs on the engine.
 - [Cloud](/operate/cloud): connect a client to the managed endpoint.
 - [Self-hosting](/operate/self-hosting): download, run, and secure your own engine.
 - [Security](/operate/security): credentials, ports, and TLS.
