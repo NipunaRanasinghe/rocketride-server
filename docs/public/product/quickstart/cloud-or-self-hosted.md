@@ -18,7 +18,7 @@ This page says which one a step needs and gives a copyable start for each.
 | Who runs the engine | RocketRide | You, in Docker |
 | Engine address | `https://api.rocketride.ai` | `ws://localhost:5565`, or your own host |
 | Key | An `rr_` key from the API Keys page, or sign in with OAuth | The key you set on the container with `RR_APIKEY` (the examples use `rr_local`) |
-| Client variables | `ROCKETRIDE_APIKEY` | `ROCKETRIDE_URI` for the address and `ROCKETRIDE_APIKEY` for the key |
+| Client variables | `ROCKETRIDE_URI=https://api.rocketride.ai` and `ROCKETRIDE_APIKEY` | `ROCKETRIDE_URI` for the address and `ROCKETRIDE_APIKEY` for the key |
 | MCP server | `https://api.rocketride.ai/mcp` | `http://localhost:5565/mcp` |
 | Needs a running server before you start | No | Yes: start the container first |
 | Web app and account pages | Yes | No |
@@ -29,7 +29,7 @@ A self-hosted engine reads the key from `RR_APIKEY`. Your client reads it from
 ## Cloud, in three steps
 
 1. Create an `rr_` key on the **API Keys** page of the RocketRide web app.
-2. For the SDKs and CLI, export it: `export ROCKETRIDE_APIKEY=rr_...`. Claude Code does not read this variable: sign in with `/mcp`, or pass the key in an `Authorization` header.
+2. For the SDKs and CLI, export both: `export ROCKETRIDE_URI=https://api.rocketride.ai` and `export ROCKETRIDE_APIKEY=rr_...` (the CLI defaults to localhost). Claude Code does not read this variable: sign in with `/mcp`, or pass the key in an `Authorization` header.
 3. Connect your coding agent. For Claude Code:
 
 ```bash
@@ -38,7 +38,7 @@ claude mcp add --transport http rocketride --scope user https://api.rocketride.a
 
 Run `/mcp` in Claude Code to sign in, or pass the key in an `Authorization`
 header as shown on the [coding agents start page](/quickstart/coding-agents).
-For the SDKs, see [Integrate with an SDK](/quickstart/sdk-integration).
+For the SDKs, see [Integrate with an SDK](/quickstart/sdk-integration). Its examples pass a local `uri` and key: leave both out (`RocketRideClient()` in Python, `new RocketRideClient()` in TypeScript) and the client uses the `ROCKETRIDE_URI` and `ROCKETRIDE_APIKEY` you exported.
 
 ## Self-hosted, in three steps
 
@@ -48,6 +48,7 @@ For the SDKs, see [Integrate with an SDK](/quickstart/sdk-integration).
 docker run -d --name rocketride-engine --platform linux/amd64 \
   -p 127.0.0.1:5565:5565 \
   -v rocketride-data:/opt/data \
+  -v rocketride-home:/home/rocketride \
   --restart unless-stopped \
   -e RR_APIKEY=rr_local \
   ghcr.io/rocketride-org/rocketride-engine:latest
@@ -76,5 +77,5 @@ production settings, is [Self-host with Docker](/operate/self-hosting/docker).
 
 ## Next
 
-- [Hello Engine](/examples/hello-engine): the smallest pipeline, for checking a new engine.
+- [Hello Engine](/examples/hello-engine): the smallest pipeline, for checking a new local engine. If you exported the Cloud URI above, run `export ROCKETRIDE_URI=ws://localhost:5565` first, or add `--uri ws://localhost:5565` to its `rocketride start` and `rocketride stop` commands.
 - [Troubleshooting](/support/troubleshooting): connect failures and an engine that refuses connections just after it starts.

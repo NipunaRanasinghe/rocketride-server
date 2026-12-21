@@ -20,6 +20,7 @@ Run the engine in Docker. The full explanation of each flag is in [RocketRide fo
 docker run -d --name rocketride-engine --platform linux/amd64 \
   -p 127.0.0.1:5565:5565 \
   -v rocketride-data:/opt/data \
+  -v rocketride-home:/home/rocketride \
   -e RR_APIKEY=rr_your_key \
   ghcr.io/rocketride-org/rocketride-engine:latest
 
@@ -39,10 +40,12 @@ Claude Code can then call the engine's MCP tools. They include `list_components`
 
 ## 3. Give Claude Code the docs
 
-In your project folder, set up the workspace:
+In your project folder, set up the workspace. The `rocketride` package needs Python 3.10 or newer (check with `python3 --version`): on 3.8 and 3.9 pip installs an outdated 1.0 release. Install it in a virtual environment:
 
 ```bash
-pip install rocketride
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install rocketride
 rocketride init --uri ws://localhost:5565 --apikey rr_your_key --no-deploy
 ```
 
@@ -52,9 +55,9 @@ rocketride init --uri ws://localhost:5565 --apikey rr_your_key --no-deploy
 
 A prompt such as this is enough:
 
-> Create `agent.pipe`: a chat source that feeds a RocketRide agent with an Anthropic model and in-run memory, answering in one short sentence. Validate it with the rocketride MCP server.
+> Create `agent.pipe`: a chat source that feeds a RocketRide agent with an Anthropic model on the connection called Anthropic and in-run memory, answering in one short sentence. Validate it with the rocketride MCP server.
 
-Claude Code looks up the components, writes the file and calls `validate_pipeline`. The `.pipe` it should produce is like the one on the [Upgrade page](/operate/upgrading#6-review-what-changed-with-rocketride-diff), with `"schema": 2` at its root. To see the verdict on its own, save the server definition as `mcp.json` (`{"mcpServers":{"rocketride-local":{"type":"http","url":"http://localhost:5565/mcp","headers":{"Authorization":"Bearer rr_your_key"}}}}`) and run:
+Claude Code looks up the components, writes the file and calls `validate_pipeline`. The `.pipe` it should produce is like the one on the [Upgrade page](/operate/upgrading#6-review-what-changed-with-rocketride-diff), with `"schema": 2` at its root and `"connection": "Anthropic"` in the model node's config. To see the verdict on its own, first add `mcp.json` to `.gitignore` (`echo mcp.json >> .gitignore`), because the file holds the engine key, then save the server definition as `mcp.json` (`{"mcpServers":{"rocketride-local":{"type":"http","url":"http://localhost:5565/mcp","headers":{"Authorization":"Bearer rr_your_key"}}}}`) and run:
 
 ```bash
 claude -p "Use the rocketride-local MCP server's validate_pipeline tool on agent.pipe (read the file and pass its contents). Reply with only the verdict." \
@@ -62,7 +65,7 @@ claude -p "Use the rocketride-local MCP server's validate_pipeline tool on agent
   --allowedTools "mcp__rocketride-local__validate_pipeline,Read"
 ```
 
-`validate_pipeline` returns `{ok, errors, warnings}`, with `ok` false when there are errors. Add an Anthropic connection in Settings > Agent Connections and choose it for `llm_1`. That page is in the [VS Code extension](/clients/vscode): to use this Docker engine from it, choose Direct Connect, set Host URL to `http://localhost:5565` and API Key to your key.
+`validate_pipeline` returns `{ok, errors, warnings}`, with `ok` false when there are errors. Until you, your home team or your workspace has an Anthropic connection called `Anthropic`, it reports that `llm_1` finds no connection: add one by that name in Settings > Agent Connections. That page is in the [VS Code extension](/clients/vscode): to use this Docker engine from it, choose Direct Connect, set Host URL to `http://localhost:5565` and API Key to your key.
 
 You can also validate without Claude Code, with the CLI:
 
@@ -74,7 +77,7 @@ rocketride validate agent.pipe
 
 ## 5. Run the agent
 
-The model's API key is not in the file or your shell: it is the connection you chose for `llm_1` in step 4.
+The model's API key is not in the file or your shell: it is the `Anthropic` connection that `llm_1` names, added in step 4.
 
 ```python
 import asyncio
@@ -106,7 +109,7 @@ export ROCKETRIDE_APIKEY=rr_your_key
 python run.py
 ```
 
-It prints the model's one-sentence answer. Claude Code can write and run this script for you. The same `agent.pipe` runs on RocketRide Cloud by changing `ROCKETRIDE_URI` and `ROCKETRIDE_APIKEY`. Your local connection stays on the local engine, so on Cloud validate the file, then add an Anthropic connection in Settings > Agent Connections and choose it for `llm_1` before you run it; without one the run is refused with `TASK_AUTH_REQUIRED`, naming the node. When you change the file later, `rocketride diff --git HEAD agent.pipe` shows what changed; see [Upgrade](/operate/upgrading#6-review-what-changed-with-rocketride-diff).
+It prints the model's one-sentence answer. Claude Code can write and run this script for you. The same `agent.pipe` runs on RocketRide Cloud by changing `ROCKETRIDE_URI` and `ROCKETRIDE_APIKEY`. Your local connection stays on the local engine, so on Cloud add an Anthropic connection called `Anthropic` in Settings > Agent Connections (unless your team or workspace has one) and validate the file before you run it; without one the run is refused with `TASK_AUTH_REQUIRED`, naming the node. When you change the file later, `rocketride diff --git HEAD agent.pipe` shows what changed; see [Upgrade](/operate/upgrading#6-review-what-changed-with-rocketride-diff).
 
 ## RocketRide and Claude Managed Agents
 

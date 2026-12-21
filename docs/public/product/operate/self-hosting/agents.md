@@ -23,17 +23,16 @@ services:
       - '127.0.0.1:5565:5565'
     volumes:
       - rocketride-data:/opt/data
-      - rocketride-store:/home/rocketride/.rocketlib/store
+      - rocketride-home:/home/rocketride
     env_file: .env
     restart: unless-stopped
 
 volumes:
   rocketride-data:
-  rocketride-store:
+  rocketride-home:
 ```
 
 ```bash
-docker compose run --rm --no-deps --user root --entrypoint chown engine 1000:1000 /home/rocketride/.rocketlib/store
 docker compose up -d
 docker compose ps
 curl http://localhost:5565/version
@@ -42,20 +41,20 @@ curl http://localhost:5565/version
 The two volumes hold different things:
 
 - `/opt/data` holds the engine's runtime data. The engine checks at start that uid 1000 can write to it and refuses to start if it cannot.
-- `/home/rocketride/.rocketlib/store` is the engine's file store. Deploy versions, their history and schedules are kept here, not in `/opt/data`. Without this volume they are lost when the container is recreated. The first command above gives the new volume to the engine's user (uid 1000), because Docker creates it owned by root.
+- `/home/rocketride` holds `.rocketlib`: the file store (`store/`: deploy versions, their history, schedules and run logs) and the saved connections (`credentials.json` and `credentials.key`, the key that opens them). Without this volume all of it is lost when the container is recreated.
 
 `/version` needs no key and answers `{"status":"OK","data":{"version":"<version>","hash":"...","stamp":"..."}}`. The image is `linux/amd64` only and runs as a non-root user (uid 1000); see [Run the Engine in Docker](/operate/self-hosting/docker) for the image details.
 
 ## 2. Keys and exposure
 
 - **Engine key.** The engine reads its key from `RR_APIKEY`. Clients send the same value as their own `ROCKETRIDE_APIKEY` (step 5). The built-in MCP server at `/mcp` accepts only keys that start with `rr_`. An engine without `RR_APIKEY` starts only when it listens on `127.0.0.1` or `localhost`, and then accepts any non-empty key; the image listens on all interfaces, so the container needs `RR_APIKEY`.
-- **Model and database keys** are connections. Add each one in Settings > Agent Connections and choose it for the node. A self-hosted engine keeps connections in `credentials.json` and `credentials.key` in the engine's own directory inside the container, which is on neither volume, so add them again after the container is recreated. See [Security](/operate/security).
+- **Model and database keys** are connections. Each node names its connection in its config (`"connection": "Anthropic"`); add a connection by that name in Settings > Agent Connections. A self-hosted engine keeps connections in `/home/rocketride/.rocketlib`, on the `rocketride-home` volume. Back up `credentials.key` with `credentials.json`: without the key the connections and sealed run-log values cannot be opened. See [Security](/operate/security).
 - **No secrets in pipeline files or the engine's environment.** Nothing fills a `${...}` in a pipeline, and no `ROCKETRIDE_*` variable from the engine's environment reaches a pipeline.
 - **Exposure.** The `127.0.0.1:` prefix keeps the port on the host. To reach the engine from other machines, put TLS and authentication in front of it first. [Security](/operate/security) covers ports and TLS, and [MCP self-hosting](/connect/mcp/http/self-hosting) covers MCP clients on other machines.
 
 ## 3. Storage
 
-Back up the `rocketride-data` and `rocketride-store` volumes and your `.pipe` files, and restore both volumes together.
+Back up the `rocketride-data` and `rocketride-home` volumes and your `.pipe` files, and restore both volumes together. If `.env` sets `RR_STORE_URL`, the file store (deploy versions, their history, schedules and run logs) is in that store, not on the home volume: back it up as well.
 
 Keep every `.pipe` file in git. A pipeline file holds no key: keys belong in connections. `docker compose down` followed by `docker compose up -d` keeps named volumes, so deploy versions survive it; `docker compose down -v` deletes the volumes and everything in them. The [Take an Agent to Production](/guides/agent-to-production#6-deploy-it) guide shows the deploy commands.
 
@@ -68,7 +67,7 @@ An agent's model is a node in the pipeline. Hosted providers take their key from
 With the engine up, start the agent from [the Upgrade page](/operate/upgrading#6-review-what-changed-with-rocketride-diff) on the engine host. From another machine, set `ROCKETRIDE_URI` to the engine's address behind the TLS proxy from step 2 (for example `wss://engine.example.com`):
 
 ```bash
-export ROCKETRIDE_URI=ws://localhost:5565
+export ROCKETRIDE_URI=ws://localhost:5565   # on the engine host; from another machine, your wss:// address
 export ROCKETRIDE_APIKEY=rr_your_key   # the RR_APIKEY value from .env
 rocketride validate agent.pipe
 rocketride start --pipeline ./agent.pipe
@@ -76,7 +75,7 @@ rocketride start --pipeline ./agent.pipe
 
 `start` prints `Pipeline started.` and the run's control id after `Token:`. It sends no question. To ask the run a question, call `chat()` from an SDK, as the script in [Take an Agent to Production](/guides/agent-to-production#3-call-it-from-code) does, or send data over HTTP as [Run RocketRide with curl](/connect/curl) shows.
 
-The SDKs, the CLI, the HTTP API and the MCP server at `http://localhost:5565/mcp` talk to the same engine. A run that crashes stops: it is not resumed or retried for you, so start it again.
+The SDKs, the CLI, the HTTP API and the MCP server at `http://localhost:5565/mcp` talk to the same engine. A run that crashes is not resumed: the work it was doing is lost. The engine of a listener or a scheduled run restarts by itself with backoff, at most 5 times an hour; any other engine starts again on its next request.
 
 ## 6. Upgrades
 

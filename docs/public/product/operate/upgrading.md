@@ -18,7 +18,7 @@ Check each point before you restart on 4.0.
 
 - **Every pipeline needs `"schema": 2`.** A whole pipeline must carry `"schema": 2` at its root, beside `components`, as the integer 2. Validate, start, restart and publish refuse a pipeline without it, with the message `This pipeline was saved without its format marker: add "schema": 2 to the pipeline`. The server no longer converts pipelines saved in the old format: add the marker and write the pipeline in the current format.
 - **Nothing fills `${...}` any more.** A `${...}` in a pipeline is ordinary text: no server, engine or client replaces it with an environment value, and it reaches the node as written. Model and database keys come from a connection (next point); write any other value in the node's setting.
-- **Model keys move to Agent Connections.** The LLM nodes and most other nodes that took a key no longer read one from the pipeline. Add a connection in Settings > Agent Connections and choose it for the node. A run whose node has no connection chosen is refused at start with `TASK_AUTH_REQUIRED`, naming the node.
+- **Model keys move to Agent Connections.** The LLM nodes and most other nodes that took a key no longer read one from the pipeline. Each such node names its connection in its config (`"connection": "Anthropic"`), and you add a connection by that name in Settings > Agent Connections. A run looks the name up as your own connection, then your home team's, then the workspace's. A node that takes a connection and names none is refused, and a run whose name finds no connection is refused at start with `TASK_AUTH_REQUIRED`, naming the node.
 - **Every node is named with its namespace.** Write `"provider": "rocketride.webhook"`, not `"provider": "webhook"`, and the same full name in a source's `config.type`. Validate and start refuse a bare name with `Pipeline component "<id>" names its node "<name>" without its namespace`. Nothing renames it for you.
 - **Component ids cannot contain dots.** A component id must match `[A-Za-z0-9_-]+`. A pipeline with an id such as `llm.1` fails with an error naming the component. Rename it in the `.pipe` file (for example to `llm_1`); nothing renames it for you.
 
@@ -77,16 +77,16 @@ npm ls rocketride
 
 ## 4. Upgrade the engine
 
-- **Docker:** pull the new image, remove the old container and start it again with the 4.0 setting names (`RR_APIKEY`). Task data lives in the `/opt/data` volume. Deploy versions, their history and schedules live in the engine's file store at `/home/rocketride/.rocketlib/store` inside the container, which is not on that volume: mount a volume there too, or they are lost when the container is replaced. [Self-host production agents](/operate/self-hosting/agents#1-run-the-engine-with-docker-compose) has a compose file with both volumes.
-- **Native download:** extract the new release into a new, empty runtime directory. Saved connections are in `credentials.json` and `credentials.key` in the old runtime directory: copy both into the new one before the first start, or add the connections again in Settings > Agent Connections. [Self-hosting](/operate/self-hosting) has the install steps.
-- **VS Code extension:** the extension manages its own local engine. See [VS Code Extension](/clients/vscode).
+- **Docker:** pull the new image, remove the old container and start it again with the 4.0 setting names (`RR_APIKEY`). Task data lives in the `/opt/data` volume. The file store (deploy versions, their history and schedules) and the saved connections live under `/home/rocketride/.rocketlib` inside the container, which is not on that volume. If the old container has no volume on `/home/rocketride`, copy `/home/rocketride/.rocketlib` out with `docker cp` before you remove it, then start the new container with `-v rocketride-home:/home/rocketride` and copy it back, as [Run the Engine in Docker](/operate/self-hosting/docker#persistence) shows. An image older than 4.0 kept `credentials.json` and `credentials.key` in `/opt/rocketride`, which no volume holds and the new engine does not read: before you remove the old container, copy them into `/home/rocketride/.rocketlib` inside it (`docker exec rocketride-engine sh -c 'mkdir -p -m 700 /home/rocketride/.rocketlib && cp -p /opt/rocketride/credentials.json /opt/rocketride/credentials.key /home/rocketride/.rocketlib/'`), then carry `.rocketlib` over as above. See [Health and upgrades](/operate/self-hosting/docker#health-and-upgrades). [Self-host production agents](/operate/self-hosting/agents#1-run-the-engine-with-docker-compose) has a compose file with both volumes (`rocketride-data` and `rocketride-home`).
+- **Native download:** extract the new release into a new, empty runtime directory. Saved connections are in `credentials.json` and `credentials.key`. An engine older than 4.0 kept them in its runtime directory; the new engine does not read them from there. Copy both into the `.rocketlib` folder in the home folder of the user the engine runs as (`mkdir -m 700 ~/.rocketlib`, then copy them there) before the first start, or add the connections again in Settings > Agent Connections. [Self-hosting](/operate/self-hosting) has the install steps.
+- **VS Code extension:** the extension manages its own local engine and empties that engine's folder when it installs a new version. An engine older than 4.0 kept the saved connections there (`credentials.json` and `credentials.key`): before you update, copy both into `~/.rocketlib` as for a native download above, or add the connections again afterwards. See [VS Code Extension](/clients/vscode).
 - **RocketRide Cloud:** there is nothing to upgrade on your side. Upgrade the SDKs and the CLI you use with it.
 
 Afterwards, run `curl http://localhost:5565/version` again to confirm the new version.
 
 ## 5. Re-validate your pipelines
 
-`rocketride validate` checks pipeline files against the engine you are connected to, without running them. It prints one line per file (`agent.pipe: valid`, or `agent.pipe: invalid` followed by the error) and a summary. It exits `0` when every file is valid, `1` when any is invalid, and `2` when no file got a verdict from the engine, for example a single file without `"schema": 2`, which is refused before it is checked:
+`rocketride validate` checks your pipeline files (the command below names `agent.pipe`, the example saved in step 6; name your own) against the engine you are connected to, without running them. It prints one line per file (`agent.pipe: valid`, or `agent.pipe: invalid` followed by the error) and a summary. It exits `0` when every file is valid, `1` when any is invalid, and `2` when no file got a verdict from the engine, for example a single file without `"schema": 2`, which is refused before it is checked:
 
 ```bash
 export ROCKETRIDE_URI=ws://localhost:5565
@@ -94,20 +94,13 @@ export ROCKETRIDE_APIKEY=rr_your_key   # the RR_APIKEY value your engine was sta
 rocketride validate agent.pipe
 ```
 
-A pipeline without `"schema": 2`, with a dotted component id, or with a node that has no connection chosen fails here with a message that names the fix. On December 20, 2026, on a local engine built from the develop branch (version `4.0.0.11247`, commit `4787e237d7`), `agent.pipe` from step 6 printed this before an Anthropic connection existed (exit `1`). A bare node name is refused first, so with the namespaced names above you reach this message once the names are right. Re-run it on your engine before relying on the exact text:
-
-```text
-agent.pipe: invalid
-    error: The pipeline needs a credential for "llm_1" (anthropic: no Anthropic connection yet: create one) (llm_1)
-
-Summary: 1 file(s), 0 valid, 1 invalid
-```
+A pipeline without `"schema": 2`, with a dotted component id, with a node that takes a connection and names none, or with a connection name that finds no connection fails here with a message that names the fix. A bare node name is refused first. Until you, your home team or your workspace has an Anthropic connection called `Anthropic`, `agent.pipe` from step 6 is reported `agent.pipe: invalid` with `connection: llm_1: no Anthropic connection called "Anthropic" is available to you`, and `validate` exits `1`.
 
 ## 6. Review what changed with rocketride diff
 
 When an upgrade or a teammate edits a `.pipe` file, a plain `git diff` is mostly canvas coordinates. `rocketride diff` compares nodes, wiring and config and leaves layout out. It runs locally and needs no engine or key.
 
-This example changes the model and the loop cap of an agent, then compares the working file with the last commit. Create an empty directory and save this in it as `agent.pipe`. It is a complete agent: a chat source, a RocketRide agent, an Anthropic model, in-run memory and an answers response. The model key is not in the file: to run it, choose an Anthropic connection for `llm_1` in Settings > Agent Connections.
+This example changes the model and the loop cap of an agent, then compares the working file with the last commit. Create an empty directory and save this in it as `agent.pipe`. It is a complete agent: a chat source, a RocketRide agent, an Anthropic model, in-run memory and an answers response. The model key is not in the file: `llm_1` names an Anthropic connection called `Anthropic`, which you add in Settings > Agent Connections to run it.
 
 ```json
 {
@@ -125,7 +118,7 @@ This example changes the model and the loop cap of an agent, then compares the w
     {
       "id": "llm_1",
       "provider": "rocketride.llm_anthropic",
-      "config": { "model": "claude-haiku-4-5" },
+      "config": { "connection": "Anthropic", "model": "claude-haiku-5-5" },
       "control": [{ "classType": "llm", "from": "agent_1" }]
     },
     {
@@ -151,7 +144,7 @@ git init && git add agent.pipe && git commit -m "agent v1"
 
 python3 - <<'EOF'
 text = open('agent.pipe').read()
-text = text.replace('claude-haiku-4-5', 'claude-sonnet-4-6').replace('"max_waves": 5', '"max_waves": 8')
+text = text.replace('claude-haiku-5-5', 'claude-sonnet-5-5').replace('"max_waves": 5', '"max_waves": 8')
 open('agent.pipe', 'w').write(text)
 EOF
 
@@ -168,7 +161,7 @@ Config
   agent_1
     ~ config.max_waves: 5 -> 8
   llm_1
-    ~ config.model: claude-haiku-4-5 -> claude-sonnet-4-6
+    ~ config.model: claude-haiku-5-5 -> claude-sonnet-5-5
 exit code: 1
 ```
 

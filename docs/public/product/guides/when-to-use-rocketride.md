@@ -39,8 +39,10 @@ TypeScript SDKs and the MCP server run pipelines without it.
 RocketRide has its own agent node, `agent_rocketride`, which plans waves of tool
 calls and keeps results in keyed memory. It is marked experimental. The same
 engine also has `agent_langchain` and `agent_crewai` nodes, for teams that
-already have agents in those frameworks. You choose per pipeline: the native
-node needs no framework code, and a framework node keeps the code you have.
+want those frameworks' agent styles. You choose per pipeline. Neither kind runs
+your existing framework code: a framework node is configured in node fields and
+uses the model and tool nodes wired to it, so an existing CrewAI or LangChain
+agent is rebuilt, not imported.
 [Maturity and alternatives](/nodes/agent_rocketride#maturity-and-alternatives) compares the three side by
 side, and [Framework agent nodes](/guides/framework-agents) covers the other two.
 

@@ -65,8 +65,8 @@ The `token` is the run's control id. It is opaque and valid only while the run l
 | Parameter | Meaning |
 | --- | --- |
 | `token` | Replaces the pipeline-id part of the run's address (the pipeline's `project_id`). Letters, digits, `_` and `-`. It is not a credential. |
-| `threads` | Threads for the run, from 1 to 64. The default is 4. |
-| `trace` | Trace flags for debugging. |
+| `threads` | Accepted (1 to 64) but not applied: a run started here shares an engine that runs on standard settings. |
+| `trace` | Accepted but not applied, for the same reason. To trace a run, start it from an SDK with `pipelineTraceLevel`. |
 
 Starting the same pipeline again, with the same key, the same `project_id` and the same configuration, reuses the run that is already live and returns its control id instead of starting a second run.
 
@@ -164,9 +164,9 @@ After that, the control id no longer works: `GET /task` with it gets HTTP 400 wi
 
 ## Common errors
 
-A request the key check refuses gets HTTP 401. On `/task`, `/task/data` and `/webhook` the body is `{"status":"Error","error":{"error":"Access denied"}}`. The body does not say why, so check both causes: no `Authorization` header (or an empty key), or a key that does not match the engine's `RR_APIKEY` on a self-hosted engine. A key sent only as `?auth=` gets this 401 too.
+A request the key check refuses gets HTTP 401. On `/task`, `/task/data` and `/webhook` the body follows the `Accept` header, or the `Content-Type` when `Accept` is missing or `*/*` (curl's default): plain text `Access denied` for `text/plain`, an HTML page for `text/html`, and otherwise `{"status":"Error","error":{"error":"Access denied"}}`. The step 2 request is sent as `text/plain`, so its 401 body is the plain text; add `-H "Accept: application/json"` to get the JSON body. The body does not say why, so check both causes: no `Authorization` header (or an empty key), or a key that does not match the engine's `RR_APIKEY` on a self-hosted engine. A key sent only as `?auth=` gets this 401 too.
 
-Other errors get HTTP 400 with `{"status": "Error", "error": {"message": "..."}}`; `error` also names the source `file` and `lineno` where the server raised it. These are the ones you are most likely to see:
+A query value FastAPI rejects before the handler runs (for example `threads=65` on `POST /task`, whose range is 1 to 64) gets HTTP 422 with FastAPI's `{"detail": [...]}` list. Other errors get HTTP 400 with `{"status": "Error", "error": {"message": "..."}}`; `error` also names the source `file` and `lineno` where the server raised it. These are the ones you are most likely to see:
 
 | The message includes | Cause and fix |
 | --- | --- |
@@ -176,7 +176,7 @@ Other errors get HTTP 400 with `{"status": "Error", "error": {"message": "..."}}
 | `A task address is required` | `POST /webhook` with no address and a key that is not scoped to one endpoint. Add the address to the path. |
 | `=user/<uid> is not a task root` | You cannot address another user's run. Use `@me/<address>`. |
 
-A failure inside the pipeline while it handles your data does not fail the whole request: the response still has `"status": "OK"`, and the failing item in `objects` has `"status": "Error"`, an `error` with a `message`, and a machine-readable `code` when the server gives one. A pipeline whose node needs a connection that does not exist yet is refused at `POST /task` with HTTP 400 and a message that names the node, for example `The pipeline needs a credential for "llm_1" (anthropic: no Anthropic connection yet: create one)`. The SDKs see the same refusal with the code `TASK_AUTH_REQUIRED`. Add the connection in Settings > Agent Connections and choose it for the node.
+A failure inside the pipeline while it handles your data does not fail the whole request: the response still has `"status": "OK"`, and the failing item in `objects` has `"status": "Error"`, an `error` with a `message`, and a machine-readable `code` when the server gives one. A pipeline whose node names a connection that none of your levels has is refused at `POST /task` with HTTP 400 and a message that names the node, for example `The pipeline needs a credential for "llm_1" (anthropic: no Anthropic connection called "Anthropic" is available to you)`. The SDKs see the same refusal with the code `TASK_AUTH_REQUIRED`. Add a connection by that name in Settings > Agent Connections.
 
 ## Related
 
