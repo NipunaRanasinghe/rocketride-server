@@ -25,7 +25,7 @@ ghcr.io/rocketride-org/rocketride-engine
 ## Quickstart
 
 ```bash
-docker run -d --name rocketride-engine --platform linux/amd64 \
+docker run -d -i --name rocketride-engine --platform linux/amd64 \
   -p 127.0.0.1:5565:5565 \
   -v rocketride-data:/opt/data \
   -v rocketride-home:/home/rocketride \
@@ -179,7 +179,7 @@ first, then run the whole block at once: it runs in a subshell with
   docker rm -f rocketride-engine
 
   # The docker run command you started it with, with both volumes: replace this one with yours
-  docker run -d --name rocketride-engine --platform linux/amd64 \
+  docker run -d -i --name rocketride-engine --platform linux/amd64 \
     -p 127.0.0.1:5565:5565 \
     -v rocketride-data:/opt/data \
     -v rocketride-home:/home/rocketride \
