@@ -60,7 +60,7 @@ rocketride validate support-triage.pipe
 ```
 
 Every template names the same connection, so one Anthropic connection serves all
-six. A run whose node names a connection it cannot use is refused
+seven. A run whose node names a connection it cannot use is refused
 (`TASK_AUTH_REQUIRED`). Then run the template with the shared runner
 script
 ([`run.py`](https://github.com/rocketride-org/rocketride-server/blob/develop/examples/agent-templates/run.py)):
@@ -100,8 +100,8 @@ python booking_approval.py reject <request-id>
 
 The agent never books: the approval and the write are in the script, and only
 the script sends messages to the pipeline. Replace the file writes with your own
-queue and calendar. Choose an Anthropic connection for `llm_1` the same way as
-for the other templates before the first `request`.
+queue and calendar. Its `llm_1` node names the same `Anthropic` connection as
+the other templates, so add that connection before the first `request`.
 
 ## Agents and n8n
 
@@ -121,7 +121,7 @@ Each template is a plain `.pipe` file, so the same file works everywhere:
   own SDK code as above.
 - **MCP**: a coding agent connected to the [MCP server](/connect/mcp/http) can
   pass the file's JSON to `validate_pipeline`, then to `run_pipeline` with the
-  message as `inputs`. Choose the Anthropic connection first;
+  message as `inputs`. Add the `Anthropic` connection first;
   `list_integrations` names the steps. `save_template` keeps a copy in your
   account for later.
 - **Deploy**: `rocketride deploy add <file>.pipe` registers the pipe as the
@@ -162,7 +162,7 @@ On December 20, 2026 all seven templates were checked with `rocketride validate`
 on a local engine built from the develop branch (version `4.0.0.11247`, commit
 `4787e237d7`), with no model connection. Re-run the checks on your engine before relying on these
 results. Each one
-was refused only because `llm_1` had no Anthropic connection yet, and with
+was refused only because no Anthropic connection was available to `llm_1` yet, and with
 `llm_anthropic` swapped for a keyless `llm_ollama` node all seven passed, so the
 rest of each pipeline is valid. `run.py` and `booking_approval.py request`
 reached the engine and stopped at the same refusal (`TASK_AUTH_REQUIRED`), and

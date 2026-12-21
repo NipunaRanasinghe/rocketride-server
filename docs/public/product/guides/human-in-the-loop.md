@@ -269,7 +269,8 @@ tools, and all three share one model node and one memory node.
 			"id": "llm_1",
 			"provider": "rocketride.llm_anthropic",
 			"config": {
-				"model": "claude-haiku-4-5"
+				"connection": "Anthropic",
+				"model": "claude-haiku-5-5"
 			},
 			"control": [
 				{
@@ -350,6 +351,7 @@ Save the pipeline above as `review-loop.pipe` next to it:
 
 ```python
 import asyncio
+import uuid
 
 from rocketride import Question, RocketRideClient
 
@@ -357,7 +359,8 @@ BRIEF = 'Write a 40-word product blurb for a reusable water bottle. It must ment
 
 
 async def run_loop(client, text):
-    task = await client.use(filepath='review-loop.pipe')
+    # A run id of its own, so terminate() never stops another copy's run of this pipe
+    task = await client.use(filepath='review-loop.pipe', token=f'review-loop-{uuid.uuid4().hex[:8]}')
     try:
         question = Question()
         question.addQuestion(text)
@@ -390,10 +393,11 @@ the person. A pipeline left running through a slow decision can stop on its
 idle `ttl`. The next round starts from what the script kept, the brief, the
 last draft and the feedback, which is the only state that crosses rounds.
 
-The model key is a connection, as in the first example: validate the pipeline
-once (`rocketride validate review-loop.pipe`), add an Anthropic connection in
-Settings > Agent Connections, choose it for `llm_1`, and validate again before
-the first run.
+The model key is a connection, as in the first example: `llm_1` names an
+Anthropic connection called `Anthropic`. Add one by that name in Settings >
+Agent Connections if you, your home team and your workspace have none, then
+validate the pipeline (`rocketride validate review-loop.pipe`) before the first
+run.
 
 ## What is not built in
 

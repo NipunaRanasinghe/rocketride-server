@@ -35,8 +35,9 @@ replace that file with your calendar, which should refuse a double booking. The 
 are in this script, and only this script talks to the pipeline.
 
 Needs ROCKETRIDE_URI and ROCKETRIDE_APIKEY in the environment (or a .env file
-in the working directory), and an Anthropic connection in Settings > Agent
-Connections chosen for the pipeline's llm_1 node.
+in the working directory), and an Anthropic connection called Anthropic in
+Settings > Agent Connections (yours, your home team's or your workspace's): the
+pipeline's llm_1 node names it.
 """
 
 import asyncio
@@ -75,6 +76,30 @@ async def check(message: str) -> dict:
     return answer.getJson()
 
 
+REQUIRED = ('patient', 'service', 'slot')
+# The slots booking-approval.pipe offers. The script checks a proposed slot itself: the
+# agent's reply is not proof. Keep this list and the pipe's instructions in step.
+OFFERED = ('Mon 09:00', 'Mon 14:00', 'Tue 10:00', 'Wed 16:00')
+
+
+def complete(proposal: object) -> bool:
+    """
+    Tell whether a proposal can be booked.
+
+    Args:
+        proposal: The agent's answer.
+
+    Returns:
+        True for status proposed with a non-empty patient and service and a slot in OFFERED.
+    """
+    return (
+        isinstance(proposal, dict)
+        and proposal.get('status') == 'proposed'
+        and all(isinstance(proposal.get(key), str) and proposal[key].strip() for key in REQUIRED)
+        and proposal['slot'].strip() in OFFERED
+    )
+
+
 def saved_request(request_id: str) -> Path:
     """
     Return the file of a saved request.
@@ -103,7 +128,7 @@ def request(message: str) -> None:
     """
     proposal = asyncio.run(check(message))
     print(json.dumps(proposal))
-    if proposal.get('status') != 'proposed':
+    if not complete(proposal):
         print('Nothing to approve.')
         return
     request_id = uuid.uuid4().hex[:8]
@@ -120,15 +145,30 @@ def approve(request_id: str) -> None:
         request_id: The id `request` printed.
     """
     saved_file = saved_request(request_id)
-    saved = json.loads(saved_file.read_text())
-    recheck = asyncio.run(check(saved['message']))
-    if recheck.get('status') != 'proposed' or recheck.get('slot') != saved['proposal'].get('slot'):
+    claimed = saved_file.with_suffix('.approving')
+    try:
+        saved_file.rename(claimed)  # atomic: a concurrent approve or reject now finds nothing
+    except FileNotFoundError:
+        sys.exit(f'Request {request_id} was already approved or rejected')
+    saved = json.loads(claimed.read_text())
+    try:
+        recheck = asyncio.run(check(saved['message']))
+    except BaseException:
+        claimed.rename(saved_file)  # keep it retryable
+        raise
+    if not complete(recheck) or recheck['slot'] != saved['proposal']['slot']:
+        claimed.rename(saved_file)  # keep it retryable
         print('The slot is no longer free. Not booked:', json.dumps(recheck))
         return
     booking = {**saved['proposal'], 'id': request_id, 'status': 'booked'}
-    with BOOKINGS.open('a') as bookings:
+    try:
+        bookings = BOOKINGS.open('a')
+    except BaseException:
+        claimed.rename(saved_file)  # nothing was written: keep it retryable
+        raise
+    with bookings:
         bookings.write(json.dumps(booking) + '\n')
-    saved_file.unlink()
+    claimed.unlink()
     print(f'Booked {request_id}:', json.dumps(booking))
 
 
@@ -139,7 +179,10 @@ def reject(request_id: str) -> None:
     Args:
         request_id: The id `request` printed.
     """
-    saved_request(request_id).unlink()
+    try:
+        saved_request(request_id).unlink()
+    except FileNotFoundError:
+        sys.exit(f'Request {request_id} is being approved or was already handled')
     print(f'Rejected {request_id}. Nothing was booked.')
 
 
