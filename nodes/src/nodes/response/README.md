@@ -156,6 +156,8 @@ This node filters nothing, so **a caller must not rely on any key being absent**
 | Field | Type | Description | Default |
 |---|---|---|---|
 | `lanes` | `array` | **Lanes**<br/>Each lane maps pipeline data to a custom JSON key in the response. Select the data type (text, documents, answers, etc.) for Lane Name, and enter a custom JSON key name (1-32 characters) for Result Key. |  |
+| `lanes[].laneId` | `string` | **Lane name** |  |
+| `lanes[].laneName` | `string` | **Result key** |  |
 
 ### Return JSON (`services.json.json`)
 

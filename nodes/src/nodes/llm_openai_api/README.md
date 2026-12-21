@@ -48,7 +48,7 @@ To switch models, set `model` to the new model id
 exactly as the server names it, and set `modelTotalTokens` to that model's context limit:
 
 ```json
-{ "id": "llm_1", "provider": "rocketride.llm_openai_api", "config": { "model": "meta-llama/Llama-3-70b", "modelTotalTokens": 8192 } }
+{ "id": "llm_1", "provider": "rocketride.llm_openai_api", "config": { "connection": "OpenAI-compatible server", "model": "meta-llama/Llama-3-70b", "modelTotalTokens": 8192 } }
 ```
 
 The Nebius preset (`llm_nebius`) has a **Model** selector instead: set `model` to a listed
@@ -59,6 +59,7 @@ model id, or set it to `custom` and give the id and its context limit under `cus
   "id": "llm_1",
   "provider": "rocketride.llm_nebius",
   "config": {
+    "connection": "Nebius",
     "model": "custom",
     "custom": { "customModel": "<model id>", "modelTotalTokens": 131072 }
   }

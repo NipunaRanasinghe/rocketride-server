@@ -26,7 +26,7 @@ The model settings (the selector, a custom model id and its token limits) and th
 To switch models, set `model` in the node's `config` to a model id from the Models table below. The model's token limits come with it, so nothing else changes:
 
 ```json
-{ "id": "llm_1", "provider": "llm_openai", "config": { "model": "gpt-5.4" } }
+{ "id": "llm_1", "provider": "rocketride.llm_openai", "config": { "connection": "OpenAI", "model": "gpt-6.3-astra" } }
 ```
 
 For a model that is not listed, set `model` to `custom` and give the model id and its context limit under `custom`:
@@ -34,8 +34,9 @@ For a model that is not listed, set `model` to `custom` and give the model id an
 ```json
 {
   "id": "llm_1",
-  "provider": "llm_openai",
+  "provider": "rocketride.llm_openai",
   "config": {
+    "connection": "OpenAI",
     "model": "custom",
     "custom": { "customModel": "<model id>", "modelTotalTokens": 16384 }
   }

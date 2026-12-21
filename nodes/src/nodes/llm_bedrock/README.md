@@ -56,7 +56,7 @@ The model settings (the selector, a custom model id and its token limits) are pe
 To switch models, set `model` in the node's `config` to a model id from the Models table below. The model's token limits come with it, so nothing else changes:
 
 ```json
-{ "id": "llm_1", "provider": "llm_bedrock", "config": { "model": "ai21.jamba-1-5-large-v1:0" } }
+{ "id": "llm_1", "provider": "rocketride.llm_bedrock", "config": { "connection": "AWS", "model": "anthropic.claude-fable-5-2" } }
 ```
 
 For a model that is not listed, set `model` to `custom` and give the model id and its context limit under `custom`:
@@ -64,15 +64,16 @@ For a model that is not listed, set `model` to `custom` and give the model id an
 ```json
 {
   "id": "llm_1",
-  "provider": "llm_bedrock",
+  "provider": "rocketride.llm_bedrock",
   "config": {
+    "connection": "AWS",
     "model": "custom",
     "custom": { "customModel": "<model id>", "modelTotalTokens": 256000 }
   }
 }
 ```
 
-Write `customModel` exactly as the provider names the model, and set `modelTotalTokens` to that model's real context limit. `custom.modelOutputTokens` is optional; it cannot exceed `modelTotalTokens`.
+Write `customModel` exactly as the provider names the model, and set `modelTotalTokens` to that model's real context limit. `custom.modelOutputTokens` is optional; it cannot exceed `modelTotalTokens`. A model id that is an ARN also needs `custom.modelProvider` (for example `"modelProvider": "anthropic"`): without it a call is refused before anything is sent. See [Custom model](#custom-model).
 
 ### Models
 

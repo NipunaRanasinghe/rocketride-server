@@ -38,7 +38,7 @@ The model settings (the selector, a custom model id and its token limits) are pe
 To switch models, set `model` in the node's `config` to a model id from the Models table below. The model's token limits come with it, so nothing else changes:
 
 ```json
-{ "id": "llm_1", "provider": "llm_gemini", "config": { "model": "models/gemini-2.5-flash" } }
+{ "id": "llm_1", "provider": "rocketride.llm_gemini", "config": { "connection": "Google Gemini", "model": "models/gemini-4-neon" } }
 ```
 
 For a model that is not listed, set `model` to `custom` and give the model id and its context limit under `custom`:
@@ -46,8 +46,9 @@ For a model that is not listed, set `model` to `custom` and give the model id an
 ```json
 {
   "id": "llm_1",
-  "provider": "llm_gemini",
+  "provider": "rocketride.llm_gemini",
   "config": {
+    "connection": "Google Gemini",
     "model": "custom",
     "custom": { "customModel": "<model id>", "modelTotalTokens": 1114112 }
   }

@@ -12,7 +12,7 @@ Ready-to-use `.pipe` templates for common AI workflows. Open any template in the
 webhook -> response_text
 ```
 
-Start it with `rocketride start --pipeline examples/hello-engine.pipe --apikey rr_local`, then post text to `http://localhost:5565/webhook/rocketride.hello-engine.source_1` with `Authorization: Bearer rr_local` and `Content-Type: text/plain`. The text comes back under the `text` key. Walkthrough: [Hello Engine](https://docs.rocketride.ai/examples/hello-engine).
+Start it with `rocketride start --pipeline examples/hello-engine.pipe --uri ws://localhost:5565 --apikey rr_local`, then post text to `http://localhost:5565/webhook/rocketride.hello-engine.source_1` with `Authorization: Bearer rr_local` and `Content-Type: text/plain`. The text comes back under the `text` key. Walkthrough: [Hello Engine](https://docs.rocketride.ai/examples/hello-engine).
 
 **Required connections:** None
 

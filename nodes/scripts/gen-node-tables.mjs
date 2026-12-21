@@ -105,6 +105,16 @@ function formatDescription(field) {
 	let desc = field.description || '';
 	if (Array.isArray(desc)) desc = desc.join('');
 	desc = String(desc).replace(/\|/g, '\\|').replace(/\r?\n/g, '<br/>').trim();
+	// A placeholder such as <account> is text, not a tag: escape it, keep the markup descriptions use on purpose.
+	// Outside code spans only: Markdown shows an entity inside backticks literally.
+	desc = desc
+		.split(/(`[^`]*`)/)
+		.map((part) =>
+			part.startsWith('`')
+				? part
+				: part.replace(/<(?!\/?(?:a|b|i|em|strong|code|br|p|ul|ol|li)\b)([^<>]*)>/g, '&lt;$1&gt;'),
+		)
+		.join('');
 	// A localhost address in a description is an example, not a link the reader can open: show it as code.
 	desc = desc.replace(/(?<![`\w/])https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(?:[^\s<`|)]*[^\s<`|).,;:])?/g, (url) => `\`${url}\``);
 	let title = field.title || '';

@@ -28,6 +28,26 @@ function htmlFiles(dir) {
 	return out;
 }
 
+/** A fragment percent-decoded, or as written when its escapes are malformed. */
+function decodeFragment(fragment) {
+	try {
+		return decodeURIComponent(fragment);
+	} catch {
+		return fragment;
+	}
+}
+
+/** An HTML attribute value with its character references decoded, as the browser reads it. */
+function decodeEntities(value) {
+	const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+	return value.replace(/&(#x[0-9a-f]+|#[0-9]+|amp|lt|gt|quot|apos);/gi, (ref, name) => {
+		const key = name.toLowerCase();
+		if (key.startsWith('#x')) return String.fromCodePoint(parseInt(key.slice(2), 16));
+		if (key.startsWith('#')) return String.fromCodePoint(parseInt(key.slice(1), 10));
+		return named[key];
+	});
+}
+
 /** The built file a site path is served from, or null when there is none. */
 function resolvePath(siteDir, urlPath) {
 	let clean;
@@ -55,7 +75,7 @@ function resolvePath(siteDir, urlPath) {
 function pageLinks(html, pagePath) {
 	const links = [];
 	for (const m of html.matchAll(HREF)) {
-		const href = m[1].replace(/&amp;/g, '&');
+		const href = decodeEntities(m[1]);
 		if (!href || /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('//')) continue;
 		const [beforeHash, fragment = ''] = href.split('#');
 		const urlPath = beforeHash.split('?')[0];
@@ -69,7 +89,7 @@ function pageLinks(html, pagePath) {
 function idsOf(file, cache) {
 	if (!cache.has(file)) {
 		const html = fs.readFileSync(file, 'utf8');
-		cache.set(file, new Set([...html.matchAll(ID)].map((m) => m[1])));
+		cache.set(file, new Set([...html.matchAll(ID)].map((m) => decodeEntities(m[1]))));
 	}
 	return cache.get(file);
 }
@@ -102,7 +122,8 @@ function checkSite({ siteDir, redirects = [], strictAnchors = false }) {
 				errors.push(`${pagePath}: broken link ${link.href}`);
 				continue;
 			}
-			if (link.fragment && target.endsWith('.html') && !idsOf(target, ids).has(link.fragment)) {
+			const pageIds = link.fragment && target.endsWith('.html') ? idsOf(target, ids) : null;
+			if (pageIds && !pageIds.has(link.fragment) && !pageIds.has(decodeFragment(link.fragment))) {
 				(strictAnchors ? errors : warnings).push(`${pagePath}: missing anchor ${link.href}`);
 			}
 		}

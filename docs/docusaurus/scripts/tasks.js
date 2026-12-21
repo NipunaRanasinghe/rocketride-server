@@ -278,6 +278,7 @@ function makeLinksAction() {
 			if (errors.length) {
 				throw new Error(`docs:links: ${errors.length} broken:\n${errors.map((e) => `  ${e}`).join('\n')}`);
 			}
+			for (const warning of warnings) console.warn(`docs:links: ${warning}`);
 			task.output =
 				`Checked ${links} links on ${pages} pages and ${redirects.length} redirects; ` +
 				`${warnings.length} missing anchors`;

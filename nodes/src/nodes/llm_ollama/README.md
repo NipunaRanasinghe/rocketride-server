@@ -28,7 +28,7 @@ The model settings (the selector, a custom model id and its token limits), the t
 To switch models, set `model` in the node's `config` to a model id from the Models table below. The model's token limits come with it, so nothing else changes:
 
 ```json
-{ "id": "llm_1", "provider": "llm_ollama", "config": { "model": "llama3.1:8b" } }
+{ "id": "llm_1", "provider": "rocketride.llm_ollama", "config": { "model": "qwen4:latest" } }
 ```
 
 For a model that is not listed, set `model` to `custom` and give the model id and its context limit under `custom`:
@@ -36,7 +36,7 @@ For a model that is not listed, set `model` to `custom` and give the model id an
 ```json
 {
   "id": "llm_1",
-  "provider": "llm_ollama",
+  "provider": "rocketride.llm_ollama",
   "config": {
     "model": "custom",
     "custom": { "customModel": "<model id>", "modelTotalTokens": 16385 }

@@ -24,10 +24,10 @@ The model settings (the selector, a custom model id and its token limits) are pe
 
 ### Change the model
 
-To switch models, set `model` in the node's `config` to a model id from the Models table below. The model's token limits come with it, so nothing else changes:
+To switch models, set `model` in the node's `config` to a model id from the Models table below. Its output limit comes with it. The context window the node reports to other nodes is 127,072 tokens for every model, Sonar Pro and a custom model included, whatever the table or `modelTotalTokens` says:
 
 ```json
-{ "id": "llm_1", "provider": "llm_perplexity", "config": { "model": "sonar-pro" } }
+{ "id": "llm_1", "provider": "rocketride.llm_perplexity", "config": { "connection": "Perplexity", "model": "sonar" } }
 ```
 
 For a model that is not listed, set `model` to `custom` and give the model id and its context limit under `custom`:
@@ -35,8 +35,9 @@ For a model that is not listed, set `model` to `custom` and give the model id an
 ```json
 {
   "id": "llm_1",
-  "provider": "llm_perplexity",
+  "provider": "rocketride.llm_perplexity",
   "config": {
+    "connection": "Perplexity",
     "model": "custom",
     "custom": { "customModel": "<model id>", "modelTotalTokens": 127072 }
   }

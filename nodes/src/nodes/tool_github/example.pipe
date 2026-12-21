@@ -75,7 +75,7 @@
     },
     {
       "id": "memory_internal_1",
-      "provider": "memory_internal",
+      "provider": "rocketride.memory_internal",
       "name": "Memory (Internal)",
       "config": {},
       "control": [
