@@ -33,16 +33,6 @@ consumer needs another kind of result. An empty image stream produces no text.
 | --- | --- | --- |
 | `image` | `text` | Analyze the completed image stream and emit the generated description. |
 
-## Profiles
-
-Default: **Gemini 2.5 Flash - Fast & Efficient (1M tokens)** (`gemini-2.5-flash`).
-
-| Profile | Model | Context limit |
-| --- | --- | --- |
-| Gemini 2.5 Flash - Fast & Efficient (1M tokens) **(default)** | `gemini-2.5-flash` | `1048576` tokens |
-| Gemini 2.5 Pro - High Quality (1M tokens) | `gemini-2.5-pro` | `1048576` tokens |
-| Gemini 2.0 Flash - Balanced (1M tokens) | `gemini-2.0-flash` | `1048576` tokens |
-
 ## Configuration
 
 Start with the default Flash profile, choose a connection (see Authentication), and keep the built-in
@@ -127,14 +117,14 @@ value error before the model request.
 
 ### Model sync
 
-Profiles are maintained by the `sync_models` tooling (`accessibility_describe`
-provider, `ROCKETRIDE_GEMINI_KEY`). Only models a source reports as
+The **Vision Model** list in `services.json` is maintained by the `sync_models`
+tooling (`accessibility_describe` provider, `ROCKETRIDE_GEMINI_KEY`). Only models a source reports as
 vision-capable are added, and each new one is verified with a real image, since
-this node's whole job is describing what a camera sees. Profiles here store bare
+this node's whole job is describing what a camera sees. The list stores bare
 model IDs (`gemini-2.5-flash`), not the `models/` form the Gemini API returns.
 
-The sync runs **only** with that key, and is skipped without it, leaving this
-file untouched — see [Why some providers need their own key](https://github.com/rocketride-org/rocketride-server/blob/develop/tools/sync_models/README.md#why-some-providers-need-their-own-key).
+The sync runs **only** with that key, and is skipped without it, leaving
+`services.json` untouched — see [Why some providers need their own key](https://github.com/rocketride-org/rocketride-server/blob/develop/tools/sync_models/README.md#why-some-providers-need-their-own-key).
 
 ## Upstream docs
 
