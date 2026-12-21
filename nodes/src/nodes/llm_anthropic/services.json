@@ -128,7 +128,7 @@
 				"claude-sonnet-4-6": {
 					"title": "Claude Sonnet 4.6",
 					"properties": [
-						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
+						{ "name": "modelTotalTokens", "type": "constant", "default": 128000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 128000 },
 						{ "name": "reasoning", "type": "constant", "default": true }
 					]
@@ -136,13 +136,13 @@
 				"claude-opus-4-6": {
 					"title": "Claude Opus 4.6",
 					"properties": [
-						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
+						{ "name": "modelTotalTokens", "type": "constant", "default": 128000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 128000 },
 						{ "name": "reasoning", "type": "constant", "default": true }
 					]
 				},
 				"claude-haiku-4-5": {
-					"title": "Claude Haiku 4.5",
+					"title": "Claude Haiku 4.5 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 200000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 64000 },
@@ -150,7 +150,7 @@
 					]
 				},
 				"claude-sonnet-4-5": {
-					"title": "Claude Sonnet 4.5",
+					"title": "Claude Sonnet 4.5 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 64000 },
@@ -158,7 +158,7 @@
 					]
 				},
 				"claude-opus-4-5": {
-					"title": "Claude Opus 4.5",
+					"title": "Claude Opus 4.5 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 200000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 64000 },
@@ -168,13 +168,13 @@
 				"claude-opus-4-7": {
 					"title": "Anthropic: Claude Opus 4.7",
 					"properties": [
-						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
+						{ "name": "modelTotalTokens", "type": "constant", "default": 128000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 128000 },
 						{ "name": "reasoning", "type": "constant", "default": true }
 					]
 				},
 				"claude-3-haiku": {
-					"title": "Anthropic: Claude 3 Haiku",
+					"title": "Anthropic: Claude 3 Haiku (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 200000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
@@ -189,7 +189,7 @@
 					]
 				},
 				"claude-fable-latest": {
-					"title": "Anthropic: Claude Fable Latest",
+					"title": "Anthropic: Claude Fable Latest (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 128000 },
@@ -197,7 +197,7 @@
 					]
 				},
 				"claude-opus-4": {
-					"title": "Anthropic: Claude Opus 4",
+					"title": "Anthropic: Claude Opus 4 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 200000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 32000 },
@@ -215,13 +215,13 @@
 				"claude-opus-4-8": {
 					"title": "Anthropic: Claude Opus 4.8",
 					"properties": [
-						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
+						{ "name": "modelTotalTokens", "type": "constant", "default": 128000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 128000 },
 						{ "name": "reasoning", "type": "constant", "default": true }
 					]
 				},
 				"claude-opus-latest": {
-					"title": "Anthropic: Claude Opus Latest",
+					"title": "Anthropic: Claude Opus Latest (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 128000 },
@@ -229,7 +229,7 @@
 					]
 				},
 				"claude-sonnet-4": {
-					"title": "Anthropic: Claude Sonnet 4",
+					"title": "Anthropic: Claude Sonnet 4 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 64000 },
@@ -245,7 +245,7 @@
 					]
 				},
 				"claude-sonnet-latest": {
-					"title": "Anthropic Claude Sonnet Latest",
+					"title": "Anthropic Claude Sonnet Latest (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 128000 },
@@ -255,7 +255,7 @@
 				"claude-opus-5-5": {
 					"title": "Claude Opus 5.5",
 					"properties": [
-						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
+						{ "name": "modelTotalTokens", "type": "constant", "default": 128000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 128000 },
 						{ "name": "reasoning", "type": "constant", "default": true }
 					]
@@ -263,7 +263,7 @@
 				"claude-sonnet-5-5": {
 					"title": "Claude Sonnet 5.5",
 					"properties": [
-						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
+						{ "name": "modelTotalTokens", "type": "constant", "default": 128000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 128000 },
 						{ "name": "reasoning", "type": "constant", "default": true }
 					]
@@ -271,7 +271,7 @@
 				"claude-haiku-5-5": {
 					"title": "Claude Haiku 5.5",
 					"properties": [
-						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
+						{ "name": "modelTotalTokens", "type": "constant", "default": 128000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 128000 },
 						{ "name": "reasoning", "type": "constant", "default": true }
 					]
@@ -287,9 +287,31 @@
 				"claude-fable-5-1": {
 					"title": "Anthropic: Claude Fable 5.1",
 					"properties": [
-						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
+						{ "name": "modelTotalTokens", "type": "constant", "default": 128000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 128000 },
 						{ "name": "reasoning", "type": "constant", "default": true }
+					]
+				},
+				"claude-fable-5-2": {
+					"title": "Claude Fable 5.2",
+					"properties": [
+						{ "name": "modelTotalTokens", "type": "constant", "default": 128000 },
+						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 },
+						{ "name": "reasoning", "type": "constant", "default": true }
+					]
+				},
+				"claude-haiku-4-5-20251001": {
+					"title": "Claude Haiku 4.5 20251001",
+					"properties": [
+						{ "name": "modelTotalTokens", "type": "constant", "default": 64000 },
+						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
+					]
+				},
+				"claude-opus-4-5-20251101": {
+					"title": "Claude Opus 4.5 20251101",
+					"properties": [
+						{ "name": "modelTotalTokens", "type": "constant", "default": 64000 },
+						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
 					]
 				},
 				"custom": {

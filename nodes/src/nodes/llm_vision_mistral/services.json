@@ -142,28 +142,28 @@
 			"default": "mistral-large-2512",
 			"enum": {
 				"mistral-large-2512": {
-					"title": "Mistral Large 3 - Premier Vision (256k tokens)",
+					"title": "Mistral Large 3 - Premier Vision (256k tokens) (deprecated)",
 					"properties": [{ "name": "modelTotalTokens", "type": "constant", "default": 256000 }]
 				},
 				"mistral-medium-2508": {
-					"title": "Mistral Medium 3.1 - Balanced Vision (128k tokens)",
+					"title": "Mistral Medium 3.1 - Balanced Vision (128k tokens) (deprecated)",
 					"properties": [{ "name": "modelTotalTokens", "type": "constant", "default": 128000 }]
 				},
 				"mistral-small-2506": {
-					"title": "Mistral Small 3.2 - Fast & Cheap Vision (128k tokens)",
+					"title": "Mistral Small 3.2 - Fast & Cheap Vision (128k tokens) (deprecated)",
 					"properties": [{ "name": "modelTotalTokens", "type": "constant", "default": 128000 }]
 				},
 				"ministral-14b-2512": {
 					"title": "Ministral 3 14B - High Performance Vision (256k tokens)",
-					"properties": [{ "name": "modelTotalTokens", "type": "constant", "default": 256000 }]
+					"properties": [{ "name": "modelTotalTokens", "type": "constant", "default": 262144 }]
 				},
 				"ministral-8b-2512": {
 					"title": "Ministral 3 8B - Balanced Vision (256k tokens)",
-					"properties": [{ "name": "modelTotalTokens", "type": "constant", "default": 256000 }]
+					"properties": [{ "name": "modelTotalTokens", "type": "constant", "default": 262144 }]
 				},
 				"ministral-3b-2512": {
 					"title": "Ministral 3 3B - Efficient Vision (256k tokens)",
-					"properties": [{ "name": "modelTotalTokens", "type": "constant", "default": 256000 }]
+					"properties": [{ "name": "modelTotalTokens", "type": "constant", "default": 131072 }]
 				},
 				"custom": {
 					"title": "Custom model",

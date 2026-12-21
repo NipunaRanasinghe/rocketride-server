@@ -126,21 +126,21 @@
 			"default": "mistral-large-2512",
 			"enum": {
 				"mistral-large-2512": {
-					"title": "Mistral Large 3",
+					"title": "Mistral Large 3 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 262144 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 209715 }
 					]
 				},
 				"mistral-medium-2508": {
-					"title": "Mistral Medium 3.1",
+					"title": "Mistral Medium 3.1 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 131072 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
 					]
 				},
 				"mistral-small-2506": {
-					"title": "Mistral Small 3.2",
+					"title": "Mistral Small 3.2 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 131072 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
@@ -154,28 +154,28 @@
 					]
 				},
 				"magistral-medium-2509": {
-					"title": "Magistral Medium 1.2",
+					"title": "Magistral Medium 1.2 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 40000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 40000 }
 					]
 				},
 				"magistral-small-2509": {
-					"title": "Magistral Small 1.2",
+					"title": "Magistral Small 1.2 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 40960 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
 					]
 				},
 				"devstral-medium-2507": {
-					"title": "Devstral Medium 1.0",
+					"title": "Devstral Medium 1.0 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 128000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 128000 }
 					]
 				},
 				"devstral-small-2507": {
-					"title": "Devstral Small 1.1",
+					"title": "Devstral Small 1.1 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 128000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 128000 }
@@ -210,21 +210,21 @@
 					]
 				},
 				"devstral-2512": {
-					"title": "Mistral: Devstral 2 2512",
+					"title": "Mistral: Devstral 2 2512 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 262144 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 209715 }
 					]
 				},
 				"devstral-latest": {
-					"title": "Devstral-latest",
+					"title": "Devstral-latest (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 256000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 256000 }
 					]
 				},
 				"devstral-medium-latest": {
-					"title": "Devstral-medium-latest",
+					"title": "Devstral-medium-latest (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 256000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 256000 }
@@ -234,14 +234,16 @@
 					"title": "Magistral-medium-latest",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 40000 },
-						{ "name": "modelOutputTokens", "type": "constant", "default": 40000 }
+						{ "name": "modelOutputTokens", "type": "constant", "default": 40000 },
+						{ "name": "reasoning", "type": "constant", "default": true }
 					]
 				},
 				"magistral-small-latest": {
 					"title": "Magistral-small-latest",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 40000 },
-						{ "name": "modelOutputTokens", "type": "constant", "default": 40000 }
+						{ "name": "modelOutputTokens", "type": "constant", "default": 40000 },
+						{ "name": "reasoning", "type": "constant", "default": true }
 					]
 				},
 				"ministral-14b-latest": {
@@ -266,21 +268,21 @@
 					]
 				},
 				"mistral-large-2411": {
-					"title": "Mistral Large 2411",
+					"title": "Mistral Large 2411 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 131072 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 128000 }
 					]
 				},
 				"mistral-large-latest": {
-					"title": "Mistral Large Latest",
+					"title": "Mistral Large Latest (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 32000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
 					]
 				},
 				"mistral-medium-2505": {
-					"title": "Mistral Medium 2505",
+					"title": "Mistral Medium 2505 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 8191 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 8191 }
@@ -309,7 +311,7 @@
 					]
 				},
 				"mistral-medium-c21211-r0-75": {
-					"title": "Mistral Medium C21211 R0 75",
+					"title": "Mistral Medium C21211 R0 75 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 16384 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
@@ -338,14 +340,14 @@
 					]
 				},
 				"mistral-tiny-2407": {
-					"title": "Mistral Tiny 2407",
+					"title": "Mistral Tiny 2407 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 16384 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
 					]
 				},
 				"mistral-tiny-latest": {
-					"title": "Mistral Tiny Latest",
+					"title": "Mistral Tiny Latest (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 16384 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
@@ -373,49 +375,49 @@
 					]
 				},
 				"mistral-large-2407": {
-					"title": "Mistral Large 2407",
+					"title": "Mistral Large 2407 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 131072 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 104857 }
 					]
 				},
 				"mistral-medium-3.1": {
-					"title": "Mistral: Mistral Medium 3.1",
+					"title": "Mistral: Mistral Medium 3.1 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 131072 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 104857 }
 					]
 				},
 				"mistral-nemo": {
-					"title": "Mistral: Mistral Nemo",
+					"title": "Mistral: Mistral Nemo (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 131072 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 16384 }
 					]
 				},
 				"mistral-saba": {
-					"title": "Mistral: Saba",
+					"title": "Mistral: Saba (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 32768 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 26214 }
 					]
 				},
 				"mistral-small-24b-instruct-2501": {
-					"title": "Mistral: Mistral Small 3",
+					"title": "Mistral: Mistral Small 3 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 32768 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 16384 }
 					]
 				},
 				"mistral-small-3.1-24b-instruct": {
-					"title": "Mistral: Mistral Small 3.1 24B",
+					"title": "Mistral: Mistral Small 3.1 24B (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 128000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 102400 }
 					]
 				},
 				"mistral-small-3.2-24b-instruct": {
-					"title": "Mistral: Mistral Small 3.2 24B",
+					"title": "Mistral: Mistral Small 3.2 24B (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 131072 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 16384 }

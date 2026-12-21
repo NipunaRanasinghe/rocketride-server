@@ -118,63 +118,63 @@
 			"default": "grok-3",
 			"enum": {
 				"grok-4-1-fast-reasoning": {
-					"title": "Grok 4.1 Fast",
+					"title": "Grok 4.1 Fast (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 2000000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
 					]
 				},
 				"grok-4-1-fast-non-reasoning": {
-					"title": "Grok 4.1 Fast Non-Reasoning",
+					"title": "Grok 4.1 Fast Non-Reasoning (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 2000000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
 					]
 				},
 				"grok-code-fast-1": {
-					"title": "Grok Code Fast 1",
+					"title": "Grok Code Fast 1 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 256000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 10000 }
 					]
 				},
 				"grok-4-fast-reasoning": {
-					"title": "Grok 4 Fast",
+					"title": "Grok 4 Fast (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 2000000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
 					]
 				},
 				"grok-4-fast-non-reasoning": {
-					"title": "Grok 4 Fast Non-Reasoning",
+					"title": "Grok 4 Fast Non-Reasoning (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 2000000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
 					]
 				},
 				"grok-4-0709": {
-					"title": "Grok 4",
+					"title": "Grok 4 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 256000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 256000 }
 					]
 				},
 				"grok-3-mini": {
-					"title": "Grok 3 Mini",
+					"title": "Grok 3 Mini (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 131072 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 131072 }
 					]
 				},
 				"grok-3": {
-					"title": "Grok 3",
+					"title": "Grok 3 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 131072 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 131072 }
 					]
 				},
 				"grok-4.20": {
-					"title": "xAI: Grok 4.20",
+					"title": "xAI: Grok 4.20 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 2000000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 1800000 },
@@ -182,7 +182,7 @@
 					]
 				},
 				"grok-4.20-multi-agent": {
-					"title": "xAI: Grok 4.20 Multi-Agent",
+					"title": "xAI: Grok 4.20 Multi-Agent (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 2000000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 1800000 },
@@ -206,7 +206,7 @@
 					]
 				},
 				"grok-build-0.1": {
-					"title": "xAI: Grok Build 0.1",
+					"title": "xAI: Grok Build 0.1 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 256000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 230400 },
@@ -214,7 +214,7 @@
 					]
 				},
 				"grok-latest": {
-					"title": "xAI: Grok Latest",
+					"title": "xAI: Grok Latest (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 500000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 450000 },
@@ -223,6 +223,28 @@
 				},
 				"grok-4.6": {
 					"title": "SpaceXAI: Grok 4.6",
+					"properties": [
+						{ "name": "modelTotalTokens", "type": "constant", "default": 500000 },
+						{ "name": "modelOutputTokens", "type": "constant", "default": 450000 },
+						{ "name": "reasoning", "type": "constant", "default": true }
+					]
+				},
+				"grok-4.20-0309-non-reasoning": {
+					"title": "Grok 4.20 0309 Non Reasoning",
+					"properties": [
+						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
+						{ "name": "modelOutputTokens", "type": "constant", "default": 1000000 }
+					]
+				},
+				"grok-4.20-0309-reasoning": {
+					"title": "Grok 4.20 0309 Reasoning",
+					"properties": [
+						{ "name": "modelTotalTokens", "type": "constant", "default": 1000000 },
+						{ "name": "modelOutputTokens", "type": "constant", "default": 1000000 }
+					]
+				},
+				"grok-4.7": {
+					"title": "SpaceXSI: Grok 4.7",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 500000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 450000 },

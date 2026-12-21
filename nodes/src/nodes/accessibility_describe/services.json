@@ -35,7 +35,28 @@
 			"enum": {
 				"gemini-2.5-flash": { "title": "Gemini 2.5 Flash - Fast & Efficient (1M tokens)" },
 				"gemini-2.5-pro": { "title": "Gemini 2.5 Pro - High Quality (1M tokens)" },
-				"gemini-2.0-flash": { "title": "Gemini 2.0 Flash - Balanced (1M tokens)" }
+				"gemini-2.0-flash": { "title": "Gemini 2.0 Flash - Balanced (1M tokens) (deprecated)" },
+				"gemini-3-flash-preview": { "title": "Google: Gemini 3 Flash Preview" },
+				"gemini-3.1-flash-lite": { "title": "Google: Gemini 3.1 Flash Lite" },
+				"gemini-3.1-flash-lite-preview": { "title": "Google: Gemini 3.1 Flash Lite Preview" },
+				"gemini-3.1-pro-preview": { "title": "Google: Gemini 3.1 Pro Preview" },
+				"gemini-3.1-pro-preview-customtools": { "title": "Google: Gemini 3.1 Pro Preview Custom Tools" },
+				"gemini-3.5-flash": { "title": "Google: Gemini 3.5 Flash" },
+				"gemini-3.5-flash-lite": { "title": "Google: Gemini 3.5 Flash Lite" },
+				"gemini-3.6-flash": { "title": "Google: Gemini 3.6 Flash" },
+				"gemini-3.7-flash": { "title": "Google: Gemini 3.7 Flash" },
+				"gemini-3.8-flash": { "title": "Google: Gemini 3.8 Flash" },
+				"gemini-4-argon": { "title": "Google: Gemini 4 Argon" },
+				"gemini-4-carbon": { "title": "Google: Gemini 4 Carbon" },
+				"gemini-4-helium": { "title": "Gemini 4 Helium" },
+				"gemini-4-hydrogen": { "title": "Google: Gemini 4 Hydrogen" },
+				"gemini-4-neon": { "title": "Google: Gemini 4 Neon" },
+				"gemini-flash-latest": { "title": "Google: Gemini Flash Latest" },
+				"gemini-flash-lite-latest": { "title": "Gemini Flash Lite Latest" },
+				"gemini-helium": { "title": "Google: Gemini Helium" },
+				"gemini-nano-banana-2.1": { "title": "Google: Nano Banana 2.1" },
+				"gemini-nano-banana-3": { "title": "Google: Nano Banana 3" },
+				"gemini-pro-latest": { "title": "Google: Gemini Pro Latest" }
 			}
 		},
 		"modelTotalTokens": {

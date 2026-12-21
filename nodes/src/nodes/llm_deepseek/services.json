@@ -127,28 +127,28 @@
 			"default": "deepseek-reasoner",
 			"enum": {
 				"deepseek-reasoner": {
-					"title": "Cloud Reasoner",
+					"title": "Cloud Reasoner (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 128000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 4096 }
 					]
 				},
 				"deepseek-chat": {
-					"title": "Cloud Chat",
+					"title": "Cloud Chat (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 163840 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 16384 }
 					]
 				},
 				"deepseek-chat-v3-0324": {
-					"title": "DeepSeek: DeepSeek V3 0324",
+					"title": "DeepSeek: DeepSeek V3 0324 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 163840 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 147456 }
 					]
 				},
 				"deepseek-chat-v3.1": {
-					"title": "DeepSeek: DeepSeek V3.1",
+					"title": "DeepSeek: DeepSeek V3.1 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 163840 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 144900 },
@@ -156,7 +156,7 @@
 					]
 				},
 				"deepseek-r1": {
-					"title": "DeepSeek: R1",
+					"title": "DeepSeek: R1 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 64000 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 16000 },
@@ -164,7 +164,7 @@
 					]
 				},
 				"deepseek-r1-0528": {
-					"title": "DeepSeek: R1 0528",
+					"title": "DeepSeek: R1 0528 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 163840 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 32768 },
@@ -172,7 +172,7 @@
 					]
 				},
 				"deepseek-r1-distill-llama-70b": {
-					"title": "DeepSeek: R1 Distill Llama 70B",
+					"title": "DeepSeek: R1 Distill Llama 70B (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 8192 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 7372 },
@@ -180,7 +180,7 @@
 					]
 				},
 				"deepseek-v3.1-terminus": {
-					"title": "DeepSeek: DeepSeek V3.1 Terminus",
+					"title": "DeepSeek: DeepSeek V3.1 Terminus (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 163840 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 32768 },
@@ -188,7 +188,7 @@
 					]
 				},
 				"deepseek-v3.2": {
-					"title": "DeepSeek: DeepSeek V3.2",
+					"title": "DeepSeek: DeepSeek V3.2 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 163840 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 65536 },
@@ -196,7 +196,7 @@
 					]
 				},
 				"deepseek-v3.2-exp": {
-					"title": "DeepSeek: DeepSeek V3.2 Exp",
+					"title": "DeepSeek: DeepSeek V3.2 Exp (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 163840 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 65536 },
@@ -204,7 +204,7 @@
 					]
 				},
 				"deepseek-v4-flash": {
-					"title": "DeepSeek: DeepSeek V4 Flash",
+					"title": "DeepSeek: DeepSeek V4 Flash (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 1048576 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 384000 },
@@ -215,12 +215,12 @@
 					"title": "DeepSeek: DeepSeek V4 Pro",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 1048576 },
-						{ "name": "modelOutputTokens", "type": "constant", "default": 384000 },
+						{ "name": "modelOutputTokens", "type": "constant", "default": 393216 },
 						{ "name": "reasoning", "type": "constant", "default": true }
 					]
 				},
 				"deepseek-v4-flash-0731": {
-					"title": "DeepSeek: DeepSeek V4 Flash 0731",
+					"title": "DeepSeek: DeepSeek V4 Flash 0731 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 1310720 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 131072 },
@@ -228,7 +228,7 @@
 					]
 				},
 				"deepseek-v4-flash-latest": {
-					"title": "DeepSeek V4 Flash Latest",
+					"title": "DeepSeek V4 Flash Latest (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 1310720 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 393216 },
@@ -236,7 +236,7 @@
 					]
 				},
 				"deepseek-v4-flash-vision-exp": {
-					"title": "DeepSeek: DeepSeek V4 Flash Vision Exp",
+					"title": "DeepSeek: DeepSeek V4 Flash Vision Exp (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 1048576 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 384000 },
@@ -244,11 +244,18 @@
 					]
 				},
 				"deepseek-v4-pro-0813": {
-					"title": "DeepSeek: DeepSeek V4 Pro 0813",
+					"title": "DeepSeek: DeepSeek V4 Pro 0813 (deprecated)",
 					"properties": [
 						{ "name": "modelTotalTokens", "type": "constant", "default": 1048576 },
 						{ "name": "modelOutputTokens", "type": "constant", "default": 384000 },
 						{ "name": "reasoning", "type": "constant", "default": true }
+					]
+				},
+				"deepseek-flash": {
+					"title": "DeepSeek Flash",
+					"properties": [
+						{ "name": "modelTotalTokens", "type": "constant", "default": 393216 },
+						{ "name": "modelOutputTokens", "type": "constant", "default": 393216 }
 					]
 				},
 				"custom": {

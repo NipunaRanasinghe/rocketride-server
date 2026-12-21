@@ -97,12 +97,12 @@
 				"text-embedding-3-small": { "title": "Text Small   - A highly efficient model" },
 				"text-embedding-3-large": { "title": "Text Large   - A larger and more powerful model" },
 				"text-embedding-ada-002": { "title": "Text Ada     - First OpenAI embeddings model" },
-				"text-embedding-004": { "title": "Text Embedding 004" },
-				"text-embedding-005": { "title": "Text Embedding 005" },
-				"text-embedding-3-small-inference": { "title": "Text Embedding 3 Small Inference" },
-				"text-embedding-ada-002-v2": { "title": "Text Embedding Ada 002 V2" },
-				"text-embedding-large-exp-03-07": { "title": "Text Embedding Large Exp 03.07" },
-				"text-embedding-preview-0409": { "title": "Text Embedding Preview 0409" }
+				"text-embedding-004": { "title": "Text Embedding 004 (deprecated)" },
+				"text-embedding-005": { "title": "Text Embedding 005 (deprecated)" },
+				"text-embedding-3-small-inference": { "title": "Text Embedding 3 Small Inference (deprecated)" },
+				"text-embedding-ada-002-v2": { "title": "Text Embedding Ada 002 V2 (deprecated)" },
+				"text-embedding-large-exp-03-07": { "title": "Text Embedding Large Exp 03.07 (deprecated)" },
+				"text-embedding-preview-0409": { "title": "Text Embedding Preview 0409 (deprecated)" }
 			}
 		}
 	],

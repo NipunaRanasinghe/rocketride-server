@@ -210,6 +210,22 @@
 						{ "name": "modelOutputTokens", "type": "constant", "default": 2048 }
 					]
 				},
+				"minimax-m3.1-flash": {
+					"title": "MiniMax: MiniMax M3.1 Flash",
+					"properties": [
+						{ "name": "modelTotalTokens", "type": "constant", "default": 1048576 },
+						{ "name": "modelOutputTokens", "type": "constant", "default": 524288 },
+						{ "name": "reasoning", "type": "constant", "default": true }
+					]
+				},
+				"minimax-m4": {
+					"title": "MiniMax: MiniMax M4",
+					"properties": [
+						{ "name": "modelTotalTokens", "type": "constant", "default": 1048576 },
+						{ "name": "modelOutputTokens", "type": "constant", "default": 524288 },
+						{ "name": "reasoning", "type": "constant", "default": true }
+					]
+				},
 				"custom": {
 					"title": "Custom model",
 					"properties": ["llm_minimax.customModel", "llm_minimax.custom.modelTotalTokens", "llm_minimax.custom.modelOutputTokens"]

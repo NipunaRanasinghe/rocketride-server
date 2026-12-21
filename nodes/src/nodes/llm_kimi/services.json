@@ -219,6 +219,22 @@
 						{ "name": "reasoning", "type": "constant", "default": true }
 					]
 				},
+				"kimi-k3.1-pro": {
+					"title": "MoonshotAI: Kimi K3.1 Pro",
+					"properties": [
+						{ "name": "modelTotalTokens", "type": "constant", "default": 1048576 },
+						{ "name": "modelOutputTokens", "type": "constant", "default": 693000 },
+						{ "name": "reasoning", "type": "constant", "default": true }
+					]
+				},
+				"kimi-pro-latest": {
+					"title": "MoonshotAI: Kimi Pro Latest",
+					"properties": [
+						{ "name": "modelTotalTokens", "type": "constant", "default": 1048576 },
+						{ "name": "modelOutputTokens", "type": "constant", "default": 693000 },
+						{ "name": "reasoning", "type": "constant", "default": true }
+					]
+				},
 				"custom": {
 					"title": "Custom model",
 					"properties": ["llm_kimi.customModel", "llm_kimi.custom.modelTotalTokens", "llm_kimi.custom.modelOutputTokens"]
