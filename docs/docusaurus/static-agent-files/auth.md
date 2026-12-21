@@ -43,7 +43,7 @@ Never print the key, commit it, or paste it into a chat log.
 
 - MCP over HTTP: `Authorization: Bearer $ROCKETRIDE_APIKEY` on requests to `https://api.rocketride.ai/mcp`.
 - CLI and SDKs: `ROCKETRIDE_APIKEY`, plus `ROCKETRIDE_URI` for a local engine.
-- A pipeline that calls a model provider takes the provider key from a connection the person adds in **Settings > Agent Connections**, not from the RocketRide key.
+- A pipeline that calls a model provider takes the provider key from a connection, not from the RocketRide key. The model node names the connection in its config (`"connection": "Anthropic"`), and the person adds a connection by that name in **Settings > Agent Connections**.
 
 ## Errors
 
@@ -53,7 +53,7 @@ Never print the key, commit it, or paste it into a chat log.
 | HTTP 401 with `Access denied` from `/task`, `/task/data` or `/webhook` | No key, an empty key, or a key that is not valid for this engine |
 | `Invalid API key` when `rocketride login` sends a key to a local engine | The engine did not accept the key; nothing was saved |
 | `Sign-in was rejected: <reason>` from `rocketride login` against RocketRide Cloud | The browser sign-in failed or was declined; nothing was saved |
-| `The pipeline needs a credential for "<id>"` | The pipeline names a model node with no connection yet; the person adds one |
+| `The pipeline needs a credential for "<id>"` | A node names a connection that the person, their home team and their workspace do not have, or names none; the person adds a connection by the name the node gives |
 
 ## Revocation
 
