@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { mkdtemp, rm, mkdir, writeFile, readFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const { pageDescription, nodeDescription, stampLastUpdate, stampSourcePath, gather, assertNoUnexpectedPlaceholders, EXPECTED_PLACEHOLDERS, withProviderIds } = require('../../scripts/lib/gather.js');
@@ -299,7 +300,7 @@ describe('gather — top-level docs/ root mounts', () => {
 
 describe('stampSourcePath', () => {
 	// A file inside the repo, so the path comes out repo-relative.
-	const SRC = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..', '..', '..', 'docs', 'public', 'x.md');
+	const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..', 'docs', 'public', 'x.md');
 	const REL = 'docs/public/x.md';
 
 	it('creates a front-matter block when the page has none', () => {
