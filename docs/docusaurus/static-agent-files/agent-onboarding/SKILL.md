@@ -101,12 +101,13 @@ It prints `No active tasks found` or lists your running tasks.
 
 ## Path 3: a local engine
 
-Run the engine in Docker. `RR_APIKEY` is the key the engine expects from clients. Give it a value that starts with `rr_`: `/mcp` treats only `rr_` values as API keys. If a container named `rocketride-engine` already exists, use it or pick another name and host port.
+Run the engine in Docker. `RR_APIKEY` is the key the engine expects from clients. Give it a value that starts with `rr_`: `/mcp` treats only `rr_` values as API keys. If a container named `rocketride-engine` already exists, use it or pick another name and host port. With another host port, change the first `5565` in `-p 127.0.0.1:5565:5565` and use that port in place of `5565` in every `localhost:5565` address below. `RR_MCP_ENGINE_URI` keeps `5565`: that is the port inside the container.
 
 ```bash
-docker run -d --name rocketride-engine --platform linux/amd64 \
+docker run -d -i --name rocketride-engine --platform linux/amd64 \
   -p 127.0.0.1:5565:5565 \
   -v rocketride-data:/opt/data \
+  -v rocketride-home:/home/rocketride \
   --restart unless-stopped \
   -e RR_APIKEY=rr_local \
   -e RR_MCP_ENGINE_URI=ws://127.0.0.1:5565 \
