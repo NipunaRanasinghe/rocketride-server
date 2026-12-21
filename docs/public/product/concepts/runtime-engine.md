@@ -61,7 +61,9 @@ WebSocket and reads the results back.
 You choose where the engine runs:
 
 - **Nothing to run yourself: RocketRide Cloud.** Set `ROCKETRIDE_URI` to
-  `https://api.rocketride.ai` and `ROCKETRIDE_APIKEY` to an `rr_` key. See
+  `https://api.rocketride.ai` and `ROCKETRIDE_APIKEY` to an `rr_` key (in a browser the TypeScript SDK reads no
+  environment: pass `uri` and `auth` to `new RocketRideClient()`, and do not ship an
+  account key in browser code). See
   [Cloud](/operate/cloud).
 - **On your machine while you build: the VS Code extension.** It downloads and
   starts a local engine for you. See [VS Code](/clients/vscode).
