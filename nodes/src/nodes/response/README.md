@@ -120,9 +120,9 @@ The status code comes from the HTTP door the request arrived on (`POST /webhook/
 
 | Status | When | Body |
 |--------|------|------|
-| `200 OK` | The request reached the pipeline and every item was sent. | `{"status": "OK", "data": {...}}` with one entry per item under `data.objects`. |
+| `200 OK` | The request reached the pipeline and every item was sent. | `{"status": "OK", "data": {...}}` with one entry per item under `data.objects`, keyed by the form field name (a repeated name gets `_0`, `_1`, ...; a field already named like one of those shares its key and only the last result is kept). A request that is not `multipart/form-data` is one item, under `data.objects.body`. |
 | `400 Bad Request` | The request failed as a whole: no task address, a reserved query parameter (`teamId`, `runKind`, `auth` or `token`), an address outside the API key's endpoint scope, or another error before any result. | `{"status": "Error", "error": {"message": "..."}}` |
-| `401 Unauthorized` | No `Authorization` header, an empty one, or an API key the server rejects. | An access-denied page or text, not JSON. |
+| `401 Unauthorized` | No `Authorization` header, an empty one, or an API key the server rejects. | JSON `{"status":"Error","error":{"error":"Access denied"}}` by default; plain text for `Accept: text/plain`, an HTML page for `Accept: text/html` (with no `Accept`, the `Content-Type` decides). |
 
 A `200` does not mean every item succeeded. Each entry under `data.objects` is either this node's result object with `"status": "OK"`, or, when sending that item failed, `{"status": "Error", "error": {"message": "...", "code": "..."}}`, where `code` is the server's error code when it gave one (for example `OUT_OF_CREDITS`). An error raised inside the pipeline while an item runs is also reported in the body, not as a status code: see [What a webhook call does](/examples/webhook-pipeline#what-a-webhook-call-does). Check each entry, not only the status code.
 

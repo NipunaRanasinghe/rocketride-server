@@ -106,8 +106,11 @@ runs until the pipeline finishes or its token is terminated.
 
 ### Run a deployed source now with `deploy.run()`
 
-A complete program that starts one deployed source now and then reads that
-run's traces from the team's run log. The deployment must be enabled, and the
+A complete program that starts one deployed source now and then takes a
+snapshot of the source's deploy stream in the team's run log: the traces open
+and recently closed at that moment. The snapshot is not limited to this run: it
+can include earlier runs and miss traces this run writes later. To follow the
+new run, keep reading the session. The deployment must be enabled, and the
 source must be a scan or listener source: a request source (webhook, chat,
 dropper, tools) is refused by name.
 
@@ -122,13 +125,13 @@ async def main():
     async with RocketRideClient(uri='https://api.rocketride.ai', auth=os.environ['ROCKETRIDE_APIKEY']) as client:
         project_id = 'proj-1'
         source_id = 'files_1'
-        # A row's teamId from deploy.list(), passed back unchanged: deploy.run and the log reader both take it.
+        # A row's teamId from deploy.list() (=team/<tid> or your own =user/<uid>), passed back unchanged. The log reader refuses @public, so this example does not cover a public deployment.
         team_id = '=team/team-1'
 
         run = await client.deploy.run(project_id, source_id, team_id)
         print(f"started version {run['version']} at {run['address']}")
 
-        # The run logs into the team's deploy stream for this source.
+        # A snapshot of the team's deploy stream for this source, not only this run.
         session = client.log.open_event_stream(project_id, source_id, team_id=team_id)
         await session.seek('live')
         traces = await session.get_traces(5)
